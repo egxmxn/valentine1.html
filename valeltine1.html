@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine</title>
+
+<!-- Comic Schrift -->
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background-color: #8B0000; /* Dunkles Rot */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Comic Neue', cursive;
+        overflow: hidden;
+        transition: background-color 1s; /* sanfter Übergang bei Farbwechsel */
+    }
+
+    h1 {
+        font-size: 3rem;
+        text-align: center;
+        margin-bottom: 50px;
+        color: white;
+        transition: opacity 0.5s;
+    }
+
+    .buttons {
+        position: relative;
+        width: 400px;
+        height: 200px;
+    }
+
+    button {
+        padding: 15px 35px;
+        font-size: 1.3rem;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: transform 0.2s;
+        position: absolute;
+        color: white;
+        background-color: black;
+    }
+
+    /* Anfangspositionen der Buttons nebeneinander */
+    #yesBtn {
+        left: 50px;
+        top: 80px;
+    }
+
+    #noBtn {
+        left: 220px;
+        top: 80px;
+    }
+
+    #yesBtn:hover, #noBtn:hover {
+        transform: scale(1.1);
+    }
+
+    .emoji {
+        position: absolute;
+        bottom: 15px;
+        font-size: 20px;
+    }
+</style>
+</head>
+
+<body>
+
+<h1 id="mainText">Hey Dilara, will you be my Valentine?🥀❤️</h1>
+
+<div class="buttons" id="buttonContainer">
+    <button id="yesBtn">Ja</button>
+    <button id="noBtn">Nein</button>
+</div>
+
+<div class="emoji">😁</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const mainText = document.getElementById("mainText");
+const body = document.body;
+const buttonContainer = document.getElementById("buttonContainer");
+
+// Klick auf "Ja"
+yesBtn.addEventListener("click", () => {
+    mainText.textContent = "😱Yeah! ich liebe dich, Aşkım ❤️";
+    body.style.backgroundColor = "#FFC0CB"; // Pink
+    buttonContainer.style.display = "none"; // Buttons verschwinden
+});
+
+// Nein-Button bewegt sich noch wie vorher
+document.addEventListener("mousemove", (e) => {
+    const rect = noBtn.getBoundingClientRect();
+
+    const dx = e.clientX - (rect.left + rect.width/2);
+    const dy = e.clientY - (rect.top + rect.height/2);
+
+    const distance = Math.sqrt(dx*dx + dy*dy);
+
+    if (distance < 120) { 
+        const moveX = (Math.random() - 0.5) * 200;
+        const moveY = (Math.random() - 0.5) * 200;
+
+        let newLeft = noBtn.offsetLeft + moveX;
+        let newTop = noBtn.offsetTop + moveY;
+
+        // Begrenzung im Container
+        newLeft = Math.max(0, Math.min(320, newLeft));
+        newTop = Math.max(0, Math.min(150, newTop));
+
+        noBtn.style.left = newLeft + "px";
+        noBtn.style.top = newTop + "px";
+    }
+});
+</script>
+
+</body>
+</html>
